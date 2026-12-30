@@ -448,6 +448,13 @@ fn non_reducing_whnf_stays_within_stock_heartbeats() {
     check_project(&[("AeneasMeta", include_str!("../fixtures/deep_proj_whnf_heartbeats.lean"))]);
 }
 
+/// A match stuck on another match is reduced once, also under `whnfCoreAtDefEq`'s configuration and with metavariables
+/// in it, so nested ones take time linear in their depth.
+#[test]
+fn nested_stuck_matchers_stay_within_stock_heartbeats() {
+    check_project(&[("AeneasMeta", include_str!("../fixtures/stuck_matcher_heartbeats.lean"))]);
+}
+
 /// A build's lanes hand the code they prepared to the zygote, which writes the prepared-code store at the build's end:
 /// a lane build with the interpreter alone leaves the store holding code.
 #[test]

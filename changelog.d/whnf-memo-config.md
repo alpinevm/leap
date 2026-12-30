@@ -1,0 +1,1 @@
+- Comparing terms with matches nested in each other's discriminants, such as `n - 10 - 1 - 3 - 3` with literals whose type isn't known yet, no longer takes time exponential in the nesting and times out where stock Lean doesn't.

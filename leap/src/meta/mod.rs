@@ -1239,7 +1239,7 @@ pub(super) struct MemoResult {
     state: u64,
 }
 
-/// Results for terms outside the permanent caches, by term and transparency.
+/// Results for terms outside the permanent caches, by term and transparency, and those of whnf by its configuration.
 pub(super) type WhnfMemo = memo::IdMemo<MemoResult>;
 pub(super) type InferMemo = memo::IdMemo<MemoResult>;
 
