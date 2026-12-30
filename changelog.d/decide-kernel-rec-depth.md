@@ -1,0 +1,1 @@
+- When the kernel refuses a `decide +kernel` proof and reducing the instance reaches `maxRecDepth`, the error is the kernel's, as in stock Lean. Before, it was `maximum recursion depth has been reached`, which hid why the proof was refused and which `fail_if_success` and `first` did not catch.

@@ -1112,8 +1112,11 @@ impl<C: Core> Elab<C> {
         let t = if self.m.transparency() == T::All { T::All } else { T::Default };
         // `tryCatchRuntimeEx … fun _ => return ex.toMessageData`: a diagnosis that fails, a runtime limit included,
         // gives the kernel's message; an interrupt goes on.
-        let reduced = match self.m.with_transparency(t, |m| m.whnf(d)) {
-            Ok(r) => Some(r),
+        let reduced = self.m.with_transparency(t, |m| m.whnf(d));
+        // At `maxRecDepth`, whnf stops with a partly reduced term, not an error.
+        let depth_exceeded = self.m.take_rec_depth_exceeded();
+        let reduced = match reduced {
+            Ok(r) => (!depth_exceeded).then_some(r),
             Err(e) => {
                 e.catch_runtime()?;
                 None

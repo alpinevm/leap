@@ -447,6 +447,12 @@ fn decide_kernel_checks_its_lemma_in_the_tactic() {
     }
 }
 
+/// `decide +kernel` reports the kernel's refusal when the reduction that would explain it stops at `maxRecDepth`.
+#[test]
+fn decide_kernel_reports_the_refusal_at_max_rec_depth() {
+    check_project(&[("CompPoly", include_str!("../fixtures/decide_kernel_rec_depth.lean"))]);
+}
+
 /// `evalTactic`'s `Elab.step` trace node for each tactic step.
 #[test]
 fn tactic_steps_are_traced() {
