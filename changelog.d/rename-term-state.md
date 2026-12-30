@@ -1,0 +1,1 @@
+- `rename (_ < _) => h`, and any other pattern with an instance of its holes' type to find, no longer fails with `typeclass instance problem is stuck` at the end of the proof.

@@ -83,7 +83,8 @@ impl<C: Core> Elab<C> {
         let Some(h) = stx.arg(3).ident_name() else { return err("rename: identifier expected") };
         let lctx = self.m.lctx();
         let fvars = self.m.ctx_fvars(lctx);
-        let saved = self.m.save();
+        // `withoutModifyingState`: also the elaborator's, whose pending instances are of `e`'s metavariables.
+        let saved = self.save_elab();
         let saved_level_depth = self.m.enter_depth();
         // `withoutRecover`: an elaboration error is the tactic's, not a `sorry` whose type no hypothesis has.
         let found = (|| {
@@ -108,7 +109,7 @@ impl<C: Core> Elab<C> {
             self.throw_msg(crate::md!["Failed to find a hypothesis with type", crate::meta::msg_data::MsgData::Indent(t)])
         })();
         self.m.exit_depth(saved_level_depth);
-        self.m.restore(saved);
+        self.restore_elab(&saved);
         self.m.set_lctx(lctx);
         let x = found?;
         goals[0] = self.rename_hyps(g, &fvars, &[(x, h)])?;

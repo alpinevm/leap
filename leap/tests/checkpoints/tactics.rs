@@ -931,3 +931,9 @@ fn lrat_checker_matches_stock() {
 fn contexts_built_from_released_versions_keep_their_goals() {
     check_project(&[("CompPoly", include_str!("../fixtures/contexts_from_released_versions.lean"))]);
 }
+
+/// `rename e => h` leaves none of the instances pending for `e`'s holes to the proof.
+#[test]
+fn rename_pattern_instances_end_with_the_tactic() {
+    check_project(&[("CompPoly", include_str!("../fixtures/rename_pattern_instances.lean"))]);
+}
